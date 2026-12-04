@@ -168,3 +168,6 @@
   - [08.18 Health Checks](08_Deployment/08.18_Health_Checks.md)
   - [08.19 Alerts and Dashboards](08_Deployment/08.19_Alerts_and_Dashboards.md)
   - [08.20 Rollbacks](08_Deployment/08.20_Rollbacks.md)
+
+## Tutorial Viewer
+https://rajatcse1.github.io/AI-tutorials/
