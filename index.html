@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Engineering Reader</title>
+<style>
+:root{color-scheme:light;--paper:#fbfaf7;--side:#f1efe9;--ink:#222622;--muted:#555e56;--line:#d8d9d0;--accent:#245c43;--selected:#ddece2;--code:#eeeee9;--left:268px;--right:234px}
+:root[data-theme=dark]{color-scheme:dark;--paper:#191c19;--side:#222622;--ink:#e5e9e3;--muted:#adb9ae;--line:#3c473e;--accent:#a7d9b7;--selected:#2f4637;--code:#252b26}
+*{box-sizing:border-box}body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+header{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font-weight:750;margin-right:auto;font-size:16px}button{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:5px 9px;cursor:pointer}button:hover{background:var(--selected)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#layout{flex:1;min-height:0;display:grid;grid-template-columns:var(--left) 8px minmax(0,1fr) 8px var(--right)}
+.panel{overflow:auto;min-width:0;overscroll-behavior:contain;scrollbar-gutter:stable}
+#topics,#outline{background:var(--side);padding:18px 12px}
+.panel-title{font-weight:750;margin:0 0 10px;font-size:14px}.controls{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+nav a,summary{display:block;color:inherit;text-decoration:none;border-radius:6px;padding:6px 8px;overflow-wrap:anywhere}
+summary{display:list-item;cursor:pointer;font-weight:650}summary:hover,nav a:hover,nav a[aria-current]{background:var(--selected);color:var(--accent)}
+.lessons{margin-left:8px;padding-left:6px;border-left:1px solid var(--line)}.lesson-id{color:var(--muted);font-size:11px;margin-right:5px}
+.handle{background:var(--side);border-inline:1px solid var(--line);cursor:col-resize;touch-action:none}
+.handle:hover,.handle:focus-visible,.handle.dragging{background:var(--accent)}
+article{max-width:860px;margin:auto;padding:32px clamp(16px,4vw,60px) 55vh;font:16px/1.72 system-ui,sans-serif;overflow-wrap:anywhere}
+article h1,article h2,article h3,article h4,article h5,article h6{line-height:1.25;scroll-margin-top:20px}article h1{font-size:clamp(27px,4vw,42px);margin:.2em 0 .65em;letter-spacing:-.035em}article h2{font-size:24px;margin-top:1.65em;border-bottom:1px solid var(--line);padding-bottom:.3em}article h3{font-size:19px;margin-top:1.4em}
+article a{color:var(--accent)}article img,video{max-width:100%}article blockquote{margin-inline:0;border-left:3px solid var(--accent);padding:0 1em;color:var(--muted)}
+code,pre{font: .9em/1.6 ui-monospace,Consolas,monospace}code{background:var(--code);padding:.15em .3em;border-radius:4px}
+pre{margin:0;overflow:auto;overflow-wrap:normal;padding:13px 16px;background:transparent}pre code{padding:0;background:none;font-size:inherit}
+.code-block{margin:1em 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--code)}.code-bar{display:flex;justify-content:space-between;align-items:center;padding:6px 11px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
+.hljs-keyword,.hljs-selector-tag,.hljs-literal{color:#8c3777}.hljs-string,.hljs-attr{color:#216b48}.hljs-comment{color:#5b655d}.hljs-number,.hljs-title{color:#415eaa}
+[data-theme=dark] .hljs-keyword,[data-theme=dark] .hljs-literal{color:#e5a9dd}[data-theme=dark] .hljs-string,[data-theme=dark] .hljs-attr{color:#a5d7a9}[data-theme=dark] .hljs-comment{color:#a7afa9}[data-theme=dark] .hljs-number,[data-theme=dark] .hljs-title{color:#b2c5ff}
+.diagram,.table-scroll,.katex-display{overflow:auto}.diagram{border:1px solid var(--line);border-radius:10px;padding:12px;margin:1em 0;text-align:center}.diagram svg{height:auto}.diagram-error,.muted{color:var(--muted)}
+table{border-collapse:collapse}td,th{border:1px solid var(--line);padding:5px 10px;text-align:left}th{background:var(--side)}.mobile{display:none}#status{color:var(--muted);font-size:12px}
+@media(max-width:840px){.mobile{display:inline-block}#layout{display:block}.panel{height:100%}.handle{display:none}#layout[data-view=reader] :is(#topics,#outline),#layout[data-view=topics] :is(#reader,#outline),#layout[data-view=outline] :is(#topics,#reader){display:none}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.7/dist/purify.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand">AI Engineering Reader</div>
+  <button type="button" class="mobile" data-view="topics">Topics</button>
+  <button type="button" class="mobile" data-view="reader">Reader</button>
+  <button type="button" class="mobile" data-view="outline">Outline</button>
+  <span id="status" role="status"></span>
+  <button type="button" id="theme">Dark mode</button>
+  <button type="button" id="reload">Clear cache &amp; reload</button>
+</header>
+<div id="layout" data-view="reader">
+  <aside class="panel" id="topics" aria-label="Topics">
+    <p class="panel-title">Topics</p>
+    <div class="controls"><button id="expand" type="button">Expand all</button><button id="collapse" type="button">Collapse all</button></div>
+    <nav id="tree" aria-label="Lessons"></nav>
+  </aside>
+  <div class="handle" role="separator" aria-label="Topics panel width" aria-controls="topics" aria-orientation="vertical" tabindex="0" data-side="left"></div>
+  <main class="panel" id="reader" tabindex="0" aria-label="Lesson reader"><article id="content"><p>Loading topics…</p></article></main>
+  <div class="handle" role="separator" aria-label="Outline panel width" aria-controls="outline" aria-orientation="vertical" tabindex="0" data-side="right"></div>
+  <aside class="panel" id="outline" aria-label="On this page">
+    <p class="panel-title">On this page</p><nav id="headings" aria-label="Lesson headings"></nav>
+  </aside>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const get = id => document.getElementById(id);
+  const layout = get('layout'), reader = get('reader'), article = get('content');
+  const tree = get('tree'), outline = get('headings'), status = get('status');
+  const root = document.documentElement;
+  const cache = new Map();
+
+  const lessons = new Map();
+  const links = new Map();
+  let selected, index, controller, navigation = 0, diagramID = 0, headingLinks = [];
+
+  function preference(key, value) {
+    try {
+      if (value !== undefined) localStorage.setItem('ai-reader-' + key, value);
+      return localStorage.getItem('ai-reader-' + key);
+    } catch { return null; }
+  }
+
+  function setTheme(theme) {
+    root.dataset.theme = theme;
+    get('theme').textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    preference('theme', theme);
+  }
+  setTheme(preference('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+  function showView(view) {
+    layout.dataset.view = view;
+    document.querySelectorAll('button[data-view]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.view === view));
+    });
+  }
+  showView('reader');
+  document.querySelectorAll('button[data-view]').forEach(button => {
+    button.onclick = () => showView(button.dataset.view);
+  });
+
+  const widths = {left: Number(preference('left')) || 268, right: Number(preference('right')) || 234};
+  const handles = [...document.querySelectorAll('.handle')];
+  function resize(side, width, save = false) {
+    const other = side === 'left' ? 'right' : 'left';
+    const max = Math.max(150, Math.floor(layout.clientWidth - widths[other] - 336));
+    widths[side] = Math.min(max, Math.max(150, width));
+    root.style.setProperty('--' + side, widths[side] + 'px');
+    if (save) preference(side, widths[side]);
+    handles.forEach(handle => {
+      const pane = handle.dataset.side;
+      handle.setAttribute('aria-valuemin', '150');
+      handle.setAttribute('aria-valuemax', String(Math.max(150, Math.floor(layout.clientWidth - widths[pane === 'left' ? 'right' : 'left'] - 336))));
+      handle.setAttribute('aria-valuenow', String(Math.round(widths[pane])));
+    });
+  }
+  function fitPanels() {
+    if (layout.clientWidth <= 840) return;
+    resize('left', widths.left);
+    resize('right', widths.right);
+  }
+  window.addEventListener('resize', fitPanels);
+  fitPanels();
+  handles.forEach(handle => {
+    const side = handle.dataset.side, direction = side === 'left' ? 1 : -1;
+    let drag;
+    handle.onpointerdown = event => {
+      if (event.button !== 0) return;
+      drag = {x: event.clientX, width: widths[side], id: event.pointerId};
+      handle.setPointerCapture(event.pointerId);
+      handle.classList.add('dragging');
+      event.preventDefault();
+    };
+    handle.onpointermove = event => {
+      if (drag?.id === event.pointerId) resize(side, drag.width + direction * (event.clientX - drag.x));
+    };
+    handle.onlostpointercapture = () => {
+      drag = undefined;
+      handle.classList.remove('dragging');
+      preference(side, widths[side]);
+    };
+    handle.onkeydown = event => {
+      const steps = {ArrowLeft: -16 * direction, ArrowRight: 16 * direction};
+      if (!(event.key in steps)) return;
+      event.preventDefault();
+      resize(side, widths[side] + steps[event.key], true);
+    };
+  });
+
+  async function fetchText(url, signal) {
+    const target = new URL(url, location.href);
+    if (location.protocol === 'file:') {
+      const base = new URL('.', location.href).href;
+      const path = decodeURIComponent(target.href.slice(base.length));
+      const source = window.localLessons?.[path];
+      if (typeof source !== 'string') throw new Error('File missing from the local lesson bundle.');
+      return source;
+    }
+    const response = await fetch(target, {cache: 'no-store', signal});
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    if (response.headers.get('content-type')?.includes('text/html')) throw new Error('The server returned HTML for this file.');
+    return response.text();
+  }
+  const route = (id, heading) => '#' + encodeURIComponent(id) + (heading ? '/' + encodeURIComponent(heading) : '');
+  function readRoute() {
+    try { return location.hash.slice(1).split('/').slice(0, 2).map(decodeURIComponent); }
+    catch { return []; }
+  }
+  function register(lesson, container, group) {
+    const url = new URL(lesson.url, location.href);
+    const allowed = location.protocol === 'file:'
+      ? url.href.startsWith(new URL('.', location.href).href)
+      : url.origin === location.origin && /^https?:$/.test(url.protocol);
+    if (!allowed) throw new Error('Lesson URLs must point to the same reader.');
+    const link = document.createElement('a');
+    link.href = route(lesson.id);
+    if (group) {
+      const number = document.createElement('span');
+      number.className = 'lesson-id';
+      number.textContent = lesson.id;
+      link.append(number);
+    }
+    link.append(lesson.title);
+    link.onclick = () => showView('reader');
+    container.append(link);
+    lessons.set(lesson.id, { ...lesson, url, link, group });
+    links.set(url.pathname, lesson.id);
+  }
+  async function loadIndex() {
+    const version = ++navigation;
+    controller?.abort();
+    controller = new AbortController();
+    status.textContent = 'Loading topics…';
+    try {
+      const data = JSON.parse(await fetchText('topics.json', controller.signal));
+      if (version !== navigation) return;
+      index = data;
+      const openGroups = new Set([...tree.querySelectorAll('details[open]')].map(el => el.dataset.id));
+      tree.replaceChildren();
+      lessons.clear();
+      links.clear();
+      if (index.home) register(index.home, tree);
+      for (const topic of index.topics) {
+        const group = document.createElement('details');
+        group.dataset.id = topic.id;
+        group.open = openGroups.has(topic.id);
+        const title = document.createElement('summary');
+        title.textContent = topic.title;
+        const children = document.createElement('div');
+        children.className = 'lessons';
+        topic.lessons.forEach(lesson => register(lesson, children, group));
+        group.append(title, children);
+        tree.append(group);
+      }
+      openRoute();
+    } catch (error) {
+      if (version !== navigation) return;
+      article.textContent = 'Could not load topics.json. ' + error.message;
+      status.textContent = 'Index unavailable';
+    }
+  }
+
+  function syncOutline() {
+    const current = headingLinks.filter(({heading}) =>
+      heading.getBoundingClientRect().top <= reader.getBoundingClientRect().top + 32).at(-1);
+    headingLinks.forEach(entry => {
+      if (entry === current) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
+    });
+  }
+  reader.addEventListener('scroll', syncOutline, {passive: true});
+
+  function jumpTo(id) {
+    const heading = headingLinks.find(entry => entry.heading.id === id)?.heading;
+    if (heading) {
+      for (let parent = heading.parentElement; parent && parent !== article; parent = parent.parentElement) {
+        if (parent.tagName === 'DETAILS') parent.open = true;
+      }
+      const top = reader.scrollTop + heading.getBoundingClientRect().top - reader.getBoundingClientRect().top;
+      reader.scrollTop = top - 20;
+    } else reader.scrollTop = 0;
+    syncOutline();
+  }
+  function buildOutline(lesson) {
+    const seen = new Set();
+    headingLinks = [...article.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(heading => {
+      const base = heading.textContent.toLowerCase().trim().replace(/[^\p{L}\p{N}_\s-]/gu, '').replace(/[\s]+/g, '-') || 'section';
+      let slug = base, count = 1;
+      while (seen.has(slug)) slug = base + '-' + count++;
+      seen.add(slug);
+      heading.id = slug;
+      const link = document.createElement('a');
+      link.href = route(lesson.id, slug);
+      link.textContent = heading.textContent;
+      link.style.paddingInlineStart = (8 + (Number(heading.tagName[1]) - 1) * 9) + 'px';
+      link.onclick = () => {
+        showView('reader');
+        jumpTo(slug);
+      };
+      outline.append(link);
+      return {heading, link};
+    });
+    if (!headingLinks.length) outline.textContent = 'No headings in this document.';
+  }
+  function resolveLinks(lesson) {
+    for (const node of article.querySelectorAll('a[href],img[src]')) {
+      const attr = node.tagName === 'IMG' ? 'src' : 'href';
+      let url;
+      try { url = new URL(node.getAttribute(attr), lesson.url); }
+      catch { node.removeAttribute(attr); continue; }
+      const localAsset = location.protocol === 'file:' && url.href.startsWith(new URL('.', location.href).href);
+      if (!localAsset && !['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol)) {
+        node.removeAttribute(attr);
+        continue;
+      }
+      const other = attr === 'href' && url.origin === location.origin && links.get(url.pathname);
+      if (other) {
+        let heading = url.hash.slice(1);
+        try { heading = decodeURIComponent(heading); } catch {}
+        node.setAttribute(attr, route(other, heading));
+      } else node.setAttribute(attr, url.href);
+    }
+  }
+  function codeBlock(code, language) {
+    const pre = code.parentElement;
+    const wrap = document.createElement('div'), bar = document.createElement('div');
+    const label = document.createElement('span'), copy = document.createElement('button');
+    wrap.className = 'code-block';
+    bar.className = 'code-bar';
+    label.textContent = language || 'Plain text';
+    copy.type = 'button';
+    copy.textContent = 'Copy';
+    const source = code.textContent;
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(source);
+        copy.textContent = 'Copied';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        copy.textContent = 'Selected';
+      }
+      setTimeout(() => { copy.textContent = 'Copy'; }, 1500);
+    };
+    if (window.hljs?.getLanguage(language)) window.hljs.highlightElement(code);
+    bar.append(label, copy);
+    pre.replaceWith(wrap);
+    wrap.append(bar, pre);
+    return wrap;
+  }
+  async function drawDiagrams() {
+    const diagrams = [...article.querySelectorAll('.diagram')];
+    if (!diagrams.length) return;
+    const theme = root.dataset.theme;
+    for (const panel of diagrams) {
+      if (!panel.isConnected || theme !== root.dataset.theme) return;
+      const generation = panel.dataset.generation = String(++diagramID);
+      const canvas = panel.querySelector('.diagram-canvas');
+      const source = panel.querySelector('details');
+      const note = panel.querySelector('.diagram-error');
+      try {
+        if (!window.mermaid) throw new Error('Diagram renderer unavailable');
+        window.mermaid.initialize({
+          startOnLoad: false, securityLevel: 'strict', theme: theme === 'dark' ? 'dark' : 'neutral',
+          htmlLabels: false, suppressErrorRendering: true
+        });
+        const {svg} = await window.mermaid.render('reader-diagram-' + generation, panel.diagramSource);
+        if (!panel.isConnected || panel.dataset.generation !== generation || theme !== root.dataset.theme) continue;
+        canvas.innerHTML = window.DOMPurify.sanitize(svg, {
+          USE_PROFILES: {svg: true, svgFilters: true},
+          FORBID_TAGS: ['foreignObject', 'a'],
+          FORBID_ATTR: ['href', 'xlink:href']
+        });
+        note.textContent = '';
+        source.open = false;
+      } catch {
+        if (panel.dataset.generation !== generation) continue;
+        note.textContent = 'Diagram could not render.';
+        source.open = true;
+      }
+    }
+  }
+
+  function render(markdown, lesson) {
+    if (!window.marked || !window.DOMPurify) {
+      const pre = document.createElement('pre');
+      pre.textContent = markdown;
+      article.replaceChildren(pre);
+      return 'Markdown rendering libraries unavailable · showing source';
+    }
+    article.innerHTML = window.DOMPurify.sanitize(window.marked.parse(markdown), {
+      USE_PROFILES: {html: true}, FORBID_TAGS: ['style','form','input','button','textarea'],
+      FORBID_ATTR: ['id','name','style','srcset']
+    });
+    resolveLinks(lesson);
+    for (const code of article.querySelectorAll('pre > code')) {
+      const language = [...code.classList].find(name => name.startsWith('language-'))?.slice(9) || '';
+      const wrap = codeBlock(code, language);
+      if (language.toLowerCase() !== 'mermaid') continue;
+      const panel = document.createElement('div'), canvas = document.createElement('div');
+      const note = document.createElement('div'), details = document.createElement('details');
+      const summary = document.createElement('summary');
+      panel.className = 'diagram';
+      panel.diagramSource = code.textContent;
+      canvas.className = 'diagram-canvas';
+      note.className = 'diagram-error';
+      summary.textContent = 'Diagram source';
+      wrap.replaceWith(panel);
+      details.append(summary, wrap);
+      panel.append(canvas, note, details);
+    }
+    for (const table of article.querySelectorAll('table')) {
+      const wrap = document.createElement('div');
+      wrap.className = 'table-scroll';
+      table.replaceWith(wrap);
+      wrap.append(table);
+    }
+    buildOutline(lesson);
+    window.renderMathInElement?.(article, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '\\[', right: '\\]', display: true},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });
+    return '';
+  }
+
+  async function openRoute() {
+    const [id, heading] = readRoute();
+    const lesson = lessons.get(id) || lessons.get(index?.home?.id) || lessons.values().next().value;
+    if (!lesson) return;
+    if (lesson === selected && cache.has(lesson.url.href)) {
+      jumpTo(heading);
+      return;
+    }
+    const version = ++navigation;
+    controller?.abort();
+    controller = new AbortController();
+    selected?.link.removeAttribute('aria-current');
+    selected = lesson;
+    lesson.link.setAttribute('aria-current', 'page');
+    if (lesson.group) lesson.group.open = true;
+    outline.replaceChildren();
+    headingLinks = [];
+    article.textContent = 'Loading ' + lesson.title + '…';
+    reader.scrollTop = 0;
+    status.textContent = 'Loading…';
+    try {
+      const markdown = cache.get(lesson.url.href) ?? await fetchText(lesson.url, controller.signal);
+      if (version !== navigation) return;
+      const notice = render(markdown, lesson);
+      cache.set(lesson.url.href, markdown);
+      document.title = lesson.title + ' · AI Engineering Reader';
+      status.textContent = notice;
+      jumpTo(readRoute()[1]);
+      await drawDiagrams();
+      if (version === navigation && readRoute()[1]) jumpTo(readRoute()[1]);
+    } catch (error) {
+      if (version !== navigation) return;
+      article.textContent = 'Could not load ' + lesson.title + '. Check that ' + lesson.url.pathname + ' exists. ' + error.message;
+      status.textContent = 'Document unavailable';
+    }
+  }
+
+  window.addEventListener('hashchange', () => { if (index) openRoute(); });
+  get('expand').onclick = () => tree.querySelectorAll('details').forEach(group => { group.open = true; });
+  get('collapse').onclick = () => tree.querySelectorAll('details').forEach(group => { group.open = false; });
+  get('theme').onclick = () => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    drawDiagrams();
+  };
+  function refresh() {
+    cache.clear();
+    index = undefined;
+    if (location.protocol !== 'file:') {
+      loadIndex();
+      return;
+    }
+    const script = document.createElement('script');
+    script.src = 'local-lessons.js';
+    script.onload = () => { script.remove(); loadIndex(); };
+    script.onerror = () => {
+      script.remove();
+      article.textContent = 'Could not load local-lessons.js. Run python build-local-lessons.py to regenerate it.';
+      status.textContent = 'Local lessons unavailable';
+    };
+    document.head.append(script);
+  }
+  get('reload').onclick = refresh;
+  refresh();
+});
+</script>
+</body>
+</html>

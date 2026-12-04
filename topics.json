@@ -1,0 +1,857 @@
+{
+  "home": {
+    "id": "readme",
+    "title": "README",
+    "url": "README.md"
+  },
+  "topics": [
+    {
+      "id": "01",
+      "title": "LLM",
+      "lessons": [
+        {
+          "id": "01.01",
+          "title": "Tokenization",
+          "url": "01_LLM/01.01_Tokenization.md"
+        },
+        {
+          "id": "01.02",
+          "title": "Transformer Architecture",
+          "url": "01_LLM/01.02_Transformer_Architecture.md"
+        },
+        {
+          "id": "01.03",
+          "title": "Self Attention",
+          "url": "01_LLM/01.03_Self_Attention.md"
+        },
+        {
+          "id": "01.04",
+          "title": "Context Windows",
+          "url": "01_LLM/01.04_Context_Windows.md"
+        },
+        {
+          "id": "01.05",
+          "title": "KV Cache",
+          "url": "01_LLM/01.05_KV_Cache.md"
+        },
+        {
+          "id": "01.06",
+          "title": "Temperature and Top p",
+          "url": "01_LLM/01.06_Temperature_and_Top_p.md"
+        },
+        {
+          "id": "01.07",
+          "title": "System Prompts",
+          "url": "01_LLM/01.07_System_Prompts.md"
+        },
+        {
+          "id": "01.08",
+          "title": "Few shot Prompting",
+          "url": "01_LLM/01.08_Few_shot_Prompting.md"
+        },
+        {
+          "id": "01.09",
+          "title": "Chain of Thought",
+          "url": "01_LLM/01.09_Chain_of_Thought.md"
+        },
+        {
+          "id": "01.10",
+          "title": "Reasoning Models",
+          "url": "01_LLM/01.10_Reasoning_Models.md"
+        },
+        {
+          "id": "01.11",
+          "title": "Structured Outputs",
+          "url": "01_LLM/01.11_Structured_Outputs.md"
+        },
+        {
+          "id": "01.12",
+          "title": "Prompt Caching",
+          "url": "01_LLM/01.12_Prompt_Caching.md"
+        },
+        {
+          "id": "01.13",
+          "title": "Token Pricing",
+          "url": "01_LLM/01.13_Token_Pricing.md"
+        },
+        {
+          "id": "01.14",
+          "title": "Hallucinations",
+          "url": "01_LLM/01.14_Hallucinations.md"
+        },
+        {
+          "id": "01.15",
+          "title": "Multimodal Inputs",
+          "url": "01_LLM/01.15_Multimodal_Inputs.md"
+        },
+        {
+          "id": "01.16",
+          "title": "Fine tuning with LoRA",
+          "url": "01_LLM/01.16_Fine_tuning_with_LoRA.md"
+        },
+        {
+          "id": "01.17",
+          "title": "QLoRA",
+          "url": "01_LLM/01.17_QLoRA.md"
+        },
+        {
+          "id": "01.18",
+          "title": "Quantization",
+          "url": "01_LLM/01.18_Quantization.md"
+        },
+        {
+          "id": "01.19",
+          "title": "Distillation",
+          "url": "01_LLM/01.19_Distillation.md"
+        },
+        {
+          "id": "01.20",
+          "title": "Open vs Closed",
+          "url": "01_LLM/01.20_Open_vs_Closed.md"
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "title": "RAG",
+      "lessons": [
+        {
+          "id": "02.01",
+          "title": "Embeddings",
+          "url": "02_RAG/02.01_Embeddings.md"
+        },
+        {
+          "id": "02.02",
+          "title": "Cosine Similarity",
+          "url": "02_RAG/02.02_Cosine_Similarity.md"
+        },
+        {
+          "id": "02.03",
+          "title": "Chunking Strategies",
+          "url": "02_RAG/02.03_Chunking_Strategies.md"
+        },
+        {
+          "id": "02.04",
+          "title": "Vector Databases",
+          "url": "02_RAG/02.04_Vector_Databases.md"
+        },
+        {
+          "id": "02.05",
+          "title": "pgvector",
+          "url": "02_RAG/02.05_pgvector.md"
+        },
+        {
+          "id": "02.06",
+          "title": "HNSW Indexes",
+          "url": "02_RAG/02.06_HNSW_Indexes.md"
+        },
+        {
+          "id": "02.07",
+          "title": "Metadata Filtering",
+          "url": "02_RAG/02.07_Metadata_Filtering.md"
+        },
+        {
+          "id": "02.08",
+          "title": "BM25 Keyword Search",
+          "url": "02_RAG/02.08_BM25_Keyword_Search.md"
+        },
+        {
+          "id": "02.09",
+          "title": "Hybrid Search",
+          "url": "02_RAG/02.09_Hybrid_Search.md"
+        },
+        {
+          "id": "02.10",
+          "title": "Reranking",
+          "url": "02_RAG/02.10_Reranking.md"
+        },
+        {
+          "id": "02.11",
+          "title": "Query Rewriting",
+          "url": "02_RAG/02.11_Query_Rewriting.md"
+        },
+        {
+          "id": "02.12",
+          "title": "HyDE",
+          "url": "02_RAG/02.12_HyDE.md"
+        },
+        {
+          "id": "02.13",
+          "title": "Contextual Retrieval",
+          "url": "02_RAG/02.13_Contextual_Retrieval.md"
+        },
+        {
+          "id": "02.14",
+          "title": "Parent Child Chunking",
+          "url": "02_RAG/02.14_Parent_Child_Chunking.md"
+        },
+        {
+          "id": "02.15",
+          "title": "Document Parsing",
+          "url": "02_RAG/02.15_Document_Parsing.md"
+        },
+        {
+          "id": "02.16",
+          "title": "Citations",
+          "url": "02_RAG/02.16_Citations.md"
+        },
+        {
+          "id": "02.17",
+          "title": "GraphRAG",
+          "url": "02_RAG/02.17_GraphRAG.md"
+        },
+        {
+          "id": "02.18",
+          "title": "Agentic RAG",
+          "url": "02_RAG/02.18_Agentic_RAG.md"
+        },
+        {
+          "id": "02.19",
+          "title": "Recall@k",
+          "url": "02_RAG/02.19_Recall_k.md"
+        },
+        {
+          "id": "02.20",
+          "title": "MRR and nDCG",
+          "url": "02_RAG/02.20_MRR_and_nDCG.md"
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "title": "AI System Design",
+      "lessons": [
+        {
+          "id": "03.01",
+          "title": "Model Routing",
+          "url": "03_AI_System_Design/03.01_Model_Routing.md"
+        },
+        {
+          "id": "03.02",
+          "title": "Model Fallbacks",
+          "url": "03_AI_System_Design/03.02_Model_Fallbacks.md"
+        },
+        {
+          "id": "03.03",
+          "title": "Semantic Caching",
+          "url": "03_AI_System_Design/03.03_Semantic_Caching.md"
+        },
+        {
+          "id": "03.04",
+          "title": "Prefix Caching",
+          "url": "03_AI_System_Design/03.04_Prefix_Caching.md"
+        },
+        {
+          "id": "03.05",
+          "title": "Token Budgets",
+          "url": "03_AI_System_Design/03.05_Token_Budgets.md"
+        },
+        {
+          "id": "03.06",
+          "title": "Streaming Responses",
+          "url": "03_AI_System_Design/03.06_Streaming_Responses.md"
+        },
+        {
+          "id": "03.07",
+          "title": "Time to First Token",
+          "url": "03_AI_System_Design/03.07_Time_to_First_Token.md"
+        },
+        {
+          "id": "03.08",
+          "title": "Throughput vs Latency",
+          "url": "03_AI_System_Design/03.08_Throughput_vs_Latency.md"
+        },
+        {
+          "id": "03.09",
+          "title": "Inference Serving with vLLM",
+          "url": "03_AI_System_Design/03.09_Inference_Serving_with_vLLM.md"
+        },
+        {
+          "id": "03.10",
+          "title": "Continuous Batching",
+          "url": "03_AI_System_Design/03.10_Continuous_Batching.md"
+        },
+        {
+          "id": "03.11",
+          "title": "PagedAttention",
+          "url": "03_AI_System_Design/03.11_PagedAttention.md"
+        },
+        {
+          "id": "03.12",
+          "title": "Speculative Decoding",
+          "url": "03_AI_System_Design/03.12_Speculative_Decoding.md"
+        },
+        {
+          "id": "03.13",
+          "title": "GPU vs API Cost",
+          "url": "03_AI_System_Design/03.13_GPU_vs_API_Cost.md"
+        },
+        {
+          "id": "03.14",
+          "title": "Batch Inference",
+          "url": "03_AI_System_Design/03.14_Batch_Inference.md"
+        },
+        {
+          "id": "03.15",
+          "title": "Async Job Pipelines",
+          "url": "03_AI_System_Design/03.15_Async_Job_Pipelines.md"
+        },
+        {
+          "id": "03.16",
+          "title": "Provider Rate Limits",
+          "url": "03_AI_System_Design/03.16_Provider_Rate_Limits.md"
+        },
+        {
+          "id": "03.17",
+          "title": "Multi tenant Design",
+          "url": "03_AI_System_Design/03.17_Multi_tenant_Design.md"
+        },
+        {
+          "id": "03.18",
+          "title": "RAG vs Fine tuning",
+          "url": "03_AI_System_Design/03.18_RAG_vs_Fine_tuning.md"
+        },
+        {
+          "id": "03.19",
+          "title": "Context Window Management",
+          "url": "03_AI_System_Design/03.19_Context_Window_Management.md"
+        },
+        {
+          "id": "03.20",
+          "title": "Cost Optimization",
+          "url": "03_AI_System_Design/03.20_Cost_Optimization.md"
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "title": "AI Agents",
+      "lessons": [
+        {
+          "id": "04.01",
+          "title": "Tool Calling",
+          "url": "04_AI_Agents/04.01_Tool_Calling.md"
+        },
+        {
+          "id": "04.02",
+          "title": "The Agent Loop",
+          "url": "04_AI_Agents/04.02_The_Agent_Loop.md"
+        },
+        {
+          "id": "04.03",
+          "title": "ReAct Pattern",
+          "url": "04_AI_Agents/04.03_ReAct_Pattern.md"
+        },
+        {
+          "id": "04.04",
+          "title": "Planning",
+          "url": "04_AI_Agents/04.04_Planning.md"
+        },
+        {
+          "id": "04.05",
+          "title": "Reflection",
+          "url": "04_AI_Agents/04.05_Reflection.md"
+        },
+        {
+          "id": "04.06",
+          "title": "Short term Memory",
+          "url": "04_AI_Agents/04.06_Short_term_Memory.md"
+        },
+        {
+          "id": "04.07",
+          "title": "Long term Memory",
+          "url": "04_AI_Agents/04.07_Long_term_Memory.md"
+        },
+        {
+          "id": "04.08",
+          "title": "MCP Servers",
+          "url": "04_AI_Agents/04.08_MCP_Servers.md"
+        },
+        {
+          "id": "04.09",
+          "title": "MCP Clients",
+          "url": "04_AI_Agents/04.09_MCP_Clients.md"
+        },
+        {
+          "id": "04.10",
+          "title": "Agent Skills",
+          "url": "04_AI_Agents/04.10_Agent_Skills.md"
+        },
+        {
+          "id": "04.11",
+          "title": "Multi agent Handoffs",
+          "url": "04_AI_Agents/04.11_Multi_agent_Handoffs.md"
+        },
+        {
+          "id": "04.12",
+          "title": "Orchestrator Worker Pattern",
+          "url": "04_AI_Agents/04.12_Orchestrator_Worker_Pattern.md"
+        },
+        {
+          "id": "04.13",
+          "title": "LangGraph",
+          "url": "04_AI_Agents/04.13_LangGraph.md"
+        },
+        {
+          "id": "04.14",
+          "title": "OpenAI Agents SDK",
+          "url": "04_AI_Agents/04.14_OpenAI_Agents_SDK.md"
+        },
+        {
+          "id": "04.15",
+          "title": "State and Checkpoints",
+          "url": "04_AI_Agents/04.15_State_and_Checkpoints.md"
+        },
+        {
+          "id": "04.16",
+          "title": "Human in the Loop",
+          "url": "04_AI_Agents/04.16_Human_in_the_Loop.md"
+        },
+        {
+          "id": "04.17",
+          "title": "Context Engineering",
+          "url": "04_AI_Agents/04.17_Context_Engineering.md"
+        },
+        {
+          "id": "04.18",
+          "title": "Context Compaction",
+          "url": "04_AI_Agents/04.18_Context_Compaction.md"
+        },
+        {
+          "id": "04.19",
+          "title": "Stop Conditions",
+          "url": "04_AI_Agents/04.19_Stop_Conditions.md"
+        },
+        {
+          "id": "04.20",
+          "title": "A2A Protocol",
+          "url": "04_AI_Agents/04.20_A2A_Protocol.md"
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "title": "Backend",
+      "lessons": [
+        {
+          "id": "05.01",
+          "title": "REST APIs",
+          "url": "05_Backend/05.01_REST_APIs.md"
+        },
+        {
+          "id": "05.02",
+          "title": "HTTP and Status Codes",
+          "url": "05_Backend/05.02_HTTP_and_Status_Codes.md"
+        },
+        {
+          "id": "05.03",
+          "title": "Async and Await",
+          "url": "05_Backend/05.03_Async_and_Await.md"
+        },
+        {
+          "id": "05.04",
+          "title": "Streaming with SSE",
+          "url": "05_Backend/05.04_Streaming_with_SSE.md"
+        },
+        {
+          "id": "05.05",
+          "title": "WebSockets",
+          "url": "05_Backend/05.05_WebSockets.md"
+        },
+        {
+          "id": "05.06",
+          "title": "Authentication with JWT",
+          "url": "05_Backend/05.06_Authentication_with_JWT.md"
+        },
+        {
+          "id": "05.07",
+          "title": "OAuth 2.0",
+          "url": "05_Backend/05.07_OAuth_2_0.md"
+        },
+        {
+          "id": "05.08",
+          "title": "SQL vs NoSQL",
+          "url": "05_Backend/05.08_SQL_vs_NoSQL.md"
+        },
+        {
+          "id": "05.09",
+          "title": "Database Indexing",
+          "url": "05_Backend/05.09_Database_Indexing.md"
+        },
+        {
+          "id": "05.10",
+          "title": "Transactions and ACID",
+          "url": "05_Backend/05.10_Transactions_and_ACID.md"
+        },
+        {
+          "id": "05.11",
+          "title": "Caching with Redis",
+          "url": "05_Backend/05.11_Caching_with_Redis.md"
+        },
+        {
+          "id": "05.12",
+          "title": "Message Queues",
+          "url": "05_Backend/05.12_Message_Queues.md"
+        },
+        {
+          "id": "05.13",
+          "title": "Background Jobs",
+          "url": "05_Backend/05.13_Background_Jobs.md"
+        },
+        {
+          "id": "05.14",
+          "title": "Rate Limiting",
+          "url": "05_Backend/05.14_Rate_Limiting.md"
+        },
+        {
+          "id": "05.15",
+          "title": "Idempotency Keys",
+          "url": "05_Backend/05.15_Idempotency_Keys.md"
+        },
+        {
+          "id": "05.16",
+          "title": "Retries with Backoff",
+          "url": "05_Backend/05.16_Retries_with_Backoff.md"
+        },
+        {
+          "id": "05.17",
+          "title": "File Uploads to S3",
+          "url": "05_Backend/05.17_File_Uploads_to_S3.md"
+        },
+        {
+          "id": "05.18",
+          "title": "Pagination",
+          "url": "05_Backend/05.18_Pagination.md"
+        },
+        {
+          "id": "05.19",
+          "title": "Input Validation with Pydantic",
+          "url": "05_Backend/05.19_Input_Validation_with_Pydantic.md"
+        },
+        {
+          "id": "05.20",
+          "title": "Logging and Monitoring",
+          "url": "05_Backend/05.20_Logging_and_Monitoring.md"
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Evals",
+      "lessons": [
+        {
+          "id": "06.01",
+          "title": "Golden Datasets",
+          "url": "06_Evals/06.01_Golden_Datasets.md"
+        },
+        {
+          "id": "06.02",
+          "title": "Error Analysis",
+          "url": "06_Evals/06.02_Error_Analysis.md"
+        },
+        {
+          "id": "06.03",
+          "title": "LLM as a Judge",
+          "url": "06_Evals/06.03_LLM_as_a_Judge.md"
+        },
+        {
+          "id": "06.04",
+          "title": "Pairwise Comparison",
+          "url": "06_Evals/06.04_Pairwise_Comparison.md"
+        },
+        {
+          "id": "06.05",
+          "title": "Rubric Scoring",
+          "url": "06_Evals/06.05_Rubric_Scoring.md"
+        },
+        {
+          "id": "06.06",
+          "title": "Faithfulness",
+          "url": "06_Evals/06.06_Faithfulness.md"
+        },
+        {
+          "id": "06.07",
+          "title": "Answer Relevance",
+          "url": "06_Evals/06.07_Answer_Relevance.md"
+        },
+        {
+          "id": "06.08",
+          "title": "Context Precision",
+          "url": "06_Evals/06.08_Context_Precision.md"
+        },
+        {
+          "id": "06.09",
+          "title": "Tool Call Accuracy",
+          "url": "06_Evals/06.09_Tool_Call_Accuracy.md"
+        },
+        {
+          "id": "06.10",
+          "title": "Trajectory Evals",
+          "url": "06_Evals/06.10_Trajectory_Evals.md"
+        },
+        {
+          "id": "06.11",
+          "title": "Regression Evals in CI",
+          "url": "06_Evals/06.11_Regression_Evals_in_CI.md"
+        },
+        {
+          "id": "06.12",
+          "title": "A/B Testing Prompts",
+          "url": "06_Evals/06.12_A_B_Testing_Prompts.md"
+        },
+        {
+          "id": "06.13",
+          "title": "Human Labeling",
+          "url": "06_Evals/06.13_Human_Labeling.md"
+        },
+        {
+          "id": "06.14",
+          "title": "Synthetic Test Data",
+          "url": "06_Evals/06.14_Synthetic_Test_Data.md"
+        },
+        {
+          "id": "06.15",
+          "title": "Tracing",
+          "url": "06_Evals/06.15_Tracing.md"
+        },
+        {
+          "id": "06.16",
+          "title": "Langfuse",
+          "url": "06_Evals/06.16_Langfuse.md"
+        },
+        {
+          "id": "06.17",
+          "title": "OpenTelemetry for LLMs",
+          "url": "06_Evals/06.17_OpenTelemetry_for_LLMs.md"
+        },
+        {
+          "id": "06.18",
+          "title": "P95 Latency",
+          "url": "06_Evals/06.18_P95_Latency.md"
+        },
+        {
+          "id": "06.19",
+          "title": "Cost per Request",
+          "url": "06_Evals/06.19_Cost_per_Request.md"
+        },
+        {
+          "id": "06.20",
+          "title": "User Feedback Loops",
+          "url": "06_Evals/06.20_User_Feedback_Loops.md"
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "title": "AI Security",
+      "lessons": [
+        {
+          "id": "07.01",
+          "title": "Prompt Injection",
+          "url": "07_AI_Security/07.01_Prompt_Injection.md"
+        },
+        {
+          "id": "07.02",
+          "title": "Indirect Prompt Injection",
+          "url": "07_AI_Security/07.02_Indirect_Prompt_Injection.md"
+        },
+        {
+          "id": "07.03",
+          "title": "Jailbreaks",
+          "url": "07_AI_Security/07.03_Jailbreaks.md"
+        },
+        {
+          "id": "07.04",
+          "title": "OWASP Top 10 for LLMs",
+          "url": "07_AI_Security/07.04_OWASP_Top_10_for_LLMs.md"
+        },
+        {
+          "id": "07.05",
+          "title": "Input Guardrails",
+          "url": "07_AI_Security/07.05_Input_Guardrails.md"
+        },
+        {
+          "id": "07.06",
+          "title": "Output Validation",
+          "url": "07_AI_Security/07.06_Output_Validation.md"
+        },
+        {
+          "id": "07.07",
+          "title": "PII Redaction",
+          "url": "07_AI_Security/07.07_PII_Redaction.md"
+        },
+        {
+          "id": "07.08",
+          "title": "Data Leakage",
+          "url": "07_AI_Security/07.08_Data_Leakage.md"
+        },
+        {
+          "id": "07.09",
+          "title": "Least privilege Tools",
+          "url": "07_AI_Security/07.09_Least_privilege_Tools.md"
+        },
+        {
+          "id": "07.10",
+          "title": "Tool Sandboxing",
+          "url": "07_AI_Security/07.10_Tool_Sandboxing.md"
+        },
+        {
+          "id": "07.11",
+          "title": "Secrets Management",
+          "url": "07_AI_Security/07.11_Secrets_Management.md"
+        },
+        {
+          "id": "07.12",
+          "title": "API Key Rotation",
+          "url": "07_AI_Security/07.12_API_Key_Rotation.md"
+        },
+        {
+          "id": "07.13",
+          "title": "Authorization for Agents",
+          "url": "07_AI_Security/07.13_Authorization_for_Agents.md"
+        },
+        {
+          "id": "07.14",
+          "title": "Human Approval for Actions",
+          "url": "07_AI_Security/07.14_Human_Approval_for_Actions.md"
+        },
+        {
+          "id": "07.15",
+          "title": "Content Moderation",
+          "url": "07_AI_Security/07.15_Content_Moderation.md"
+        },
+        {
+          "id": "07.16",
+          "title": "Data Poisoning",
+          "url": "07_AI_Security/07.16_Data_Poisoning.md"
+        },
+        {
+          "id": "07.17",
+          "title": "Access Control in RAG",
+          "url": "07_AI_Security/07.17_Access_Control_in_RAG.md"
+        },
+        {
+          "id": "07.18",
+          "title": "MCP Server Trust",
+          "url": "07_AI_Security/07.18_MCP_Server_Trust.md"
+        },
+        {
+          "id": "07.19",
+          "title": "Audit Logging",
+          "url": "07_AI_Security/07.19_Audit_Logging.md"
+        },
+        {
+          "id": "07.20",
+          "title": "Red Teaming",
+          "url": "07_AI_Security/07.20_Red_Teaming.md"
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Deployment",
+      "lessons": [
+        {
+          "id": "08.01",
+          "title": "Docker",
+          "url": "08_Deployment/08.01_Docker.md"
+        },
+        {
+          "id": "08.02",
+          "title": "Docker Compose",
+          "url": "08_Deployment/08.02_Docker_Compose.md"
+        },
+        {
+          "id": "08.03",
+          "title": "Kubernetes Basics",
+          "url": "08_Deployment/08.03_Kubernetes_Basics.md"
+        },
+        {
+          "id": "08.04",
+          "title": "CI/CD Pipelines",
+          "url": "08_Deployment/08.04_CI_CD_Pipelines.md"
+        },
+        {
+          "id": "08.05",
+          "title": "GitHub Actions",
+          "url": "08_Deployment/08.05_GitHub_Actions.md"
+        },
+        {
+          "id": "08.06",
+          "title": "Eval Gates in CI",
+          "url": "08_Deployment/08.06_Eval_Gates_in_CI.md"
+        },
+        {
+          "id": "08.07",
+          "title": "Environment Configs",
+          "url": "08_Deployment/08.07_Environment_Configs.md"
+        },
+        {
+          "id": "08.08",
+          "title": "Infrastructure as Code",
+          "url": "08_Deployment/08.08_Infrastructure_as_Code.md"
+        },
+        {
+          "id": "08.09",
+          "title": "Serverless Functions",
+          "url": "08_Deployment/08.09_Serverless_Functions.md"
+        },
+        {
+          "id": "08.10",
+          "title": "GPU Instances",
+          "url": "08_Deployment/08.10_GPU_Instances.md"
+        },
+        {
+          "id": "08.11",
+          "title": "Ollama for Local Models",
+          "url": "08_Deployment/08.11_Ollama_for_Local_Models.md"
+        },
+        {
+          "id": "08.12",
+          "title": "Autoscaling",
+          "url": "08_Deployment/08.12_Autoscaling.md"
+        },
+        {
+          "id": "08.13",
+          "title": "Load Balancing",
+          "url": "08_Deployment/08.13_Load_Balancing.md"
+        },
+        {
+          "id": "08.14",
+          "title": "Canary Releases",
+          "url": "08_Deployment/08.14_Canary_Releases.md"
+        },
+        {
+          "id": "08.15",
+          "title": "Feature Flags",
+          "url": "08_Deployment/08.15_Feature_Flags.md"
+        },
+        {
+          "id": "08.16",
+          "title": "Prompt Versioning",
+          "url": "08_Deployment/08.16_Prompt_Versioning.md"
+        },
+        {
+          "id": "08.17",
+          "title": "Model Versioning",
+          "url": "08_Deployment/08.17_Model_Versioning.md"
+        },
+        {
+          "id": "08.18",
+          "title": "Health Checks",
+          "url": "08_Deployment/08.18_Health_Checks.md"
+        },
+        {
+          "id": "08.19",
+          "title": "Alerts and Dashboards",
+          "url": "08_Deployment/08.19_Alerts_and_Dashboards.md"
+        },
+        {
+          "id": "08.20",
+          "title": "Rollbacks",
+          "url": "08_Deployment/08.20_Rollbacks.md"
+        }
+      ]
+    }
+  ]
+}
